@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Bulletproofs construction",
+    "citation": "Benedikt Bünz, Jonathan Bootle, Dan Boneh, Andrew Poelstra, Pieter Wuille, Greg Maxwell. Bulletproofs: Short Proofs for Confidential Transactions and More. 2018 IEEE Symposium on Security and Privacy, pp. 315-334.",
+    "doi": "10.1109/SP.2018.00020",
+    "catalogId": "CL267",
+    "checkedUtc": "2026-12-21",
+    "note": "The DOI identifies the 2018 conference publication. The Master Catalog work entry points to the earlier 2017 preprint."
+  },
+  {
+    "label": "ristretto255 group",
+    "citation": "H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9496",
+    "catalogId": "CL18998",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the group encoding and operations used by the library’s ristretto255 implementation."
+  }
+]

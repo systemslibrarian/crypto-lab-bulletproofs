@@ -1,0 +1,59 @@
+{
+  "checkedUtc": "2026-12-21T10:47:09.152307+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL267",
+      "catalogRowAtCheck": 375,
+      "catalogYearAtCheck": 2017,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2017/1066",
+      "doi": "10.1109/SP.2018.00020",
+      "crossrefDoi": "10.1109/sp.2018.00020",
+      "title": "Bulletproofs: Short Proofs for Confidential Transactions and More",
+      "authors": [
+        "Benedikt Bünz",
+        "Jonathan Bootle",
+        "Dan Boneh",
+        "Andrew Poelstra",
+        "Pieter Wuille",
+        "Greg Maxwell"
+      ],
+      "crossrefAuthors": [
+        "Benedikt Bunz",
+        "Jonathan Bootle",
+        "Dan Boneh",
+        "Andrew Poelstra",
+        "Pieter Wuille",
+        "Greg Maxwell"
+      ],
+      "year": 2018,
+      "publisher": "IEEE",
+      "venue": "2018 IEEE Symposium on Security and Privacy (SP)",
+      "crossrefPages": "315-334",
+      "officialSource": "https://ieeexplore.ieee.org/document/8418611/",
+      "officialAuthorSource": "https://crypto.stanford.edu/bulletproofs/",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SP.2018.00020",
+      "editionNote": "Published DOI metadata follows the publisher-deposited Crossref record; Bünz’s spelling follows the official Stanford project page, while Crossref uses Bunz. The project page links the 2017 preprint and names the 2018 venue. No byte or page equivalence of preprint and proceedings is asserted; no full-paper scientific review performed."
+    },
+    {
+      "catalogId": "CL18998",
+      "catalogRowAtCheck": 44031,
+      "doi": "10.17487/RFC9496",
+      "crossrefDoi": "10.17487/rfc9496",
+      "title": "The ristretto255 and decaf448 Groups",
+      "authors": [
+        "H. de Valence",
+        "J. Grigg",
+        "M. Hamburg",
+        "I. Lovecruft",
+        "G. Tankersley",
+        "F. Valsorda"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9496",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9496"
+    }
+  ]
+}
