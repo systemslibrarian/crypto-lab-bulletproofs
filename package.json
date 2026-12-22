@@ -15,8 +15,8 @@
     "reading:write": "node scripts/reading-sync.mjs write"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.64.0",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "linkedom": "^0.18.13",
     "tsx": "^4.23.15",
