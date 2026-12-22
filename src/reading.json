@@ -14,5 +14,21 @@
     "catalogId": "CL18998",
     "checkedUtc": "2026-12-21",
     "note": "Defines the group encoding and operations used by the library’s ristretto255 implementation."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "The SHA-2 specification includes SHA-512, used by the lab’s explicitly labeled deterministic seed mode. A reproducible counter stream is a teaching facility and does not establish unpredictable production blinding randomness."
+  },
+  {
+    "label": "Pedersen commitment foundation",
+    "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, LNCS 576, pp. 129–140, 1992.",
+    "doi": "10.1007/3-540-46766-1_9",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Pedersen construction supplies background for the hiding commitments beneath the range proof. Read this for the commitment layer and the Bulletproofs paper for the distinct inner-product range-proof protocol."
   }
 ]
