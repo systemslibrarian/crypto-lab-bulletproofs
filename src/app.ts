@@ -79,25 +79,31 @@ const AGGREGATE_BITS = 64;
 export function initializeApp(container: HTMLElement): void {
   container.innerHTML = `
     <section class="hero">
-      <div class="hero-inner">
-        <header class="cl-hero">
-          <div class="cl-hero-main">
-            <h1 class="cl-hero-title">Bulletproofs</h1>
-            <p class="cl-hero-sub">Zero-knowledge range proof · no trusted setup · ristretto255</p>
-            <p class="cl-hero-desc">Commit a secret value, generate a short range proof that it lies in <code>[0, 2⁶⁴)</code>, and verify it live — inspecting the Pedersen commitment, Fiat–Shamir transcript, and logarithmic inner-product argument.</p>
-          </div>
-          <aside class="cl-hero-why" aria-label="Why it matters">
-            <span class="cl-hero-why-label">WHY IT MATTERS</span>
-            <p class="cl-hero-why-text">Confidential transactions and audits need to prove an amount is valid without revealing it. Bulletproofs do this with tiny proofs and no trusted setup, so there is no toxic waste and nothing to trust but the math.</p>
-          </aside>
-        </header>
-      </div>
+      <header class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">Bulletproofs</h1>
+          <p class="cl-hero-sub">Zero-knowledge range proof · no trusted setup · ristretto255</p>
+          <p class="cl-hero-desc">Commit a secret value, generate a short range proof that it lies in <code>[0, 2⁶⁴)</code>, and verify it live — inspecting the Pedersen commitment, Fiat–Shamir transcript, and logarithmic inner-product argument.</p>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">Confidential transactions and audits need to prove an amount is valid without revealing it. Bulletproofs do this with tiny proofs and no trusted setup, so there is no toxic waste and nothing to trust but the math.</p>
+        </aside>
+      </header>
     </section>
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#sec-flow"><span class="exhibit-strip-num" aria-hidden="true">01</span> The core flow</a></li>
+        <li><a class="exhibit-strip-item" href="#sec-inspect"><span class="exhibit-strip-num" aria-hidden="true">02</span> Look inside the proof</a></li>
+        <li><a class="exhibit-strip-item" href="#sec-attack"><span class="exhibit-strip-num" aria-hidden="true">03</span> Try to break it</a></li>
+        <li><a class="exhibit-strip-item" href="#sec-advanced"><span class="exhibit-strip-num" aria-hidden="true">04</span> Going further</a></li>
+      </ol>
+    </nav>
     <main id="main-content" tabindex="-1">
       <nav id="journey-stepper" class="journey-stepper" aria-label="Demo progress"></nav>
       <div id="app-status" class="app-status-box" role="status" aria-live="polite">Ready. Commit a value to start exploring the protocol.</div>
 
-      <section class="journey" aria-labelledby="sec-flow-title">
+      <section id="sec-flow" class="journey" aria-labelledby="sec-flow-title">
         <div class="section-head">
           <h2 id="sec-flow-title">The core flow</h2>
           <p>Commit to a secret value, prove it is in range, then verify the proof two independent ways.</p>
@@ -108,7 +114,7 @@ export function initializeApp(container: HTMLElement): void {
         </div>
       </section>
 
-      <section class="journey" aria-labelledby="sec-inspect-title">
+      <section id="sec-inspect" class="journey" aria-labelledby="sec-inspect-title">
         <div class="section-head">
           <h2 id="sec-inspect-title">Look inside the proof</h2>
           <p>Every challenge is derived from the ${gloss('transcript')}, and every byte is accounted for. Inspect both.</p>
@@ -122,7 +128,7 @@ export function initializeApp(container: HTMLElement): void {
         </div>
       </section>
 
-      <section class="journey" aria-labelledby="sec-attack-title">
+      <section id="sec-attack" class="journey" aria-labelledby="sec-attack-title">
         <div class="section-head">
           <h2 id="sec-attack-title">Try to break it</h2>
           <p>Soundness means cheating fails. Push an out-of-range value, tamper with a finished proof, or replay it against a different commitment.</p>
@@ -134,7 +140,7 @@ export function initializeApp(container: HTMLElement): void {
         </div>
       </section>
 
-      <section class="journey" aria-labelledby="sec-advanced-title">
+      <section id="sec-advanced" class="journey" aria-labelledby="sec-advanced-title">
         <div class="section-head">
           <h2 id="sec-advanced-title">Going further</h2>
           <p>Aggregation, byte-for-byte portability, deterministic reproduction, and live timings.</p>
@@ -147,10 +153,11 @@ export function initializeApp(container: HTMLElement): void {
           <section id="benchmark-panel" class="utility-panel" aria-label="Benchmark panel"></section>
         </div>
       </section>
+
+      <div class="scope-note" role="note" aria-label="Scope notice">
+        <p><strong>Educational demo only.</strong> This is a from-scratch TypeScript implementation of Bulletproofs intended for teaching. It has not been audited and must not be used to protect real assets.</p>
+      </div>
     </main>
-    <div class="scripture-footer" role="note" aria-label="Scope notice">
-      <p><strong>Educational demo only.</strong> This is a from-scratch TypeScript implementation of Bulletproofs intended for teaching. It has not been audited and must not be used to protect real assets.</p>
-    </div>
   `;
 
   // Mount UI components
@@ -286,6 +293,7 @@ export function initializeApp(container: HTMLElement): void {
   renderAggregateEstimate();
   renderProofSizeChart();
   attachCopyButtons(container);
+  setupExhibitStrip(container);
 
   // WCAG 1.4.13: focus-triggered glossary tooltips must be dismissable.
   container.addEventListener('keydown', (e) => {
@@ -321,6 +329,31 @@ export function initializeApp(container: HTMLElement): void {
   new MutationObserver(scheduleGlossFit).observe(container, { childList: true, subtree: true });
   window.addEventListener('resize', scheduleGlossFit);
   scheduleGlossFit();
+}
+
+/**
+ * The exhibit strip is a jump menu: each link scrolls to its section, whose
+ * scroll-margin-top clears the sticky top bar. While the page scrolls, the
+ * link of the section being read carries aria-current="true", which the strip
+ * underlines in the accent.
+ */
+function setupExhibitStrip(root: HTMLElement): void {
+  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById((link.getAttribute('href') ?? '').slice(1)));
+  if (links.length === 0 || targets.some((t) => !t)) return;
+  const mark = () => {
+    let current = 0;
+    targets.forEach((t, i) => {
+      if (t && t.getBoundingClientRect().top <= 120) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
 }
 
 /**

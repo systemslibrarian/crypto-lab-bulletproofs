@@ -139,25 +139,20 @@ code {
   top: 1rem;
 }
 
-/* ------------------------------------------------------------------ Hero -- */
+/* ----------------------------------------------------------- Page column -- */
 
-.hero {
-  position: relative;
-  overflow: hidden;
-  border-bottom: var(--border);
-  background-color: var(--surface);
-  background-image:
-    radial-gradient(120% 140% at 12% -10%, var(--accent-soft), transparent 55%),
-    radial-gradient(110% 130% at 100% 0%, rgba(124, 92, 255, 0.12), transparent 50%);
-}
-
-.hero-inner {
+/* One column holds the hero, the exhibit strip, <main> and the end of the page
+   (Further reading, Related demos, the verse), so they share one left and right
+   edge at every width. */
+.page-column {
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: clamp(2.4rem, 6vw, 4.2rem) 1.25rem clamp(2rem, 4vw, 3rem);
+  padding: 0 1.25rem;
 }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+/* ------------------------------------------------------------------ Hero -- */
+
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border-color);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--text);}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;color:var(--text);}
@@ -170,9 +165,7 @@ code {
 /* ------------------------------------------------------------------ Main -- */
 
 main {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 1.75rem 1.25rem 0;
+  padding: 0.5rem 0 0;
 }
 
 main:focus {
@@ -202,6 +195,8 @@ main:focus {
 
 .journey {
   margin-bottom: 3rem;
+  /* A strip link lands the section's top just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
 
 .section-head {
@@ -574,27 +569,19 @@ textarea:focus-visible,
   color: var(--danger);
 }
 
-/* ---------------------------------------------------------------- Footer -- */
+/* ------------------------------------------------------------ Scope note -- */
 
-.scripture-footer {
+/* The teaching-only notice closes <main>, after the last exhibit. */
+.scope-note {
   text-align: center;
-  padding: 2.5rem 1.25rem;
+  padding: 1.5rem 0 0;
   font-size: 0.85rem;
   border-top: var(--border);
   color: var(--text-muted);
-  margin-top: 2rem;
-  max-width: var(--page-width);
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.scripture-footer strong {
+.scope-note strong {
   color: var(--text);
-}
-
-.scripture-footer a {
-  /* Default UA link blue is ~2:1 on the dark canvas; use the theme accent. */
-  color: var(--accent);
 }
 
 /* ------------------------------------------------------ Journey stepper -- */
@@ -1383,19 +1370,99 @@ button:disabled {
   }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+/* ---------------------------------------------------------- Exhibit strip -- */
+
+/* The strip. --strip-line is the cell boundary: the lab's control-border colour,
+   3.8:1 on the page, 3.5:1 on a cell and 3.1:1 on a hovered cell. Each cell draws
+   its own top and left line; the list draws the right and bottom edge, so every
+   cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border-color-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--surface);
   color: var(--text);
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------- Further reading to the verse -- */
+
+/* --border is a whole border shorthand in this lab, so the shared rules use
+   --border-color; --text-muted stands for the shared --text-dim. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+/* Default UA link blue is ~2:1 on the dark canvas; use the theme accent. */
 #further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border-color); color: var(--text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

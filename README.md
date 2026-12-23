@@ -70,12 +70,6 @@ CI runs on every push and pull request: see [`.github/workflows/deploy.yml`](.gi
 Its `build` job runs `npm test`, `npm run build` and the Chromium accessibility gate, and
 both the Pages deploy and the Dependabot auto-merge name that job in `needs:`.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -106,3 +100,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` aft
 - [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
