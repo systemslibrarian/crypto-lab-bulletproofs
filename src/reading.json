@@ -37,7 +37,7 @@
     "doi": "10.1109/sp46215.2023.10179408",
     "catalogId": "EP2023-0691",
     "checkedUtc": "2026-12-23",
-    "note": "Surveys open-source implementations of modern proof systems, finds 30 that use the weak Fiat-Shamir transformation across 12 proof systems, and gives knowledge-soundness attacks on four of them, Bulletproofs among them; in this lab the prover and the verifier both absorb the commitment V into the transcript before the first challenge, as the Fiat-Shamir Transcript panel shows."
+    "note": "Surveys open-source implementations of modern proof systems, finds 36 that use the weak Fiat-Shamir transformation across 12 proof systems, and gives knowledge-soundness attacks on four of them, Bulletproofs among them; in this lab the prover and the verifier both absorb the commitment V into the transcript before the first challenge, as the Fiat-Shamir Transcript panel shows."
   },
   {
     "label": "ristretto255 group",
