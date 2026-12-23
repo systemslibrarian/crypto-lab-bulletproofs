@@ -1,0 +1,26 @@
+[
+  {
+    "id": "commit-gate",
+    "title": "Commit Gate"
+  },
+  {
+    "id": "zk-proof-lab",
+    "title": "ZK Proof Lab"
+  },
+  {
+    "id": "frozen-heart",
+    "title": "Frozen Heart"
+  },
+  {
+    "id": "snark-arena",
+    "title": "SNARK Arena"
+  },
+  {
+    "id": "stark-tower",
+    "title": "STARK Tower"
+  },
+  {
+    "id": "zk-arena",
+    "title": "ZK Arena"
+  }
+]

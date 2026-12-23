@@ -59,13 +59,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-snark-arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) — Groth16/PLONK zk-SNARKs, the constant-size proofs Bulletproofs are contrasted against.
-- [crypto-lab-stark-tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) — zk-STARKs, another transparent (no trusted setup) proof system.
-- [crypto-lab-zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) — side-by-side comparison of SNARK and STARK proof systems.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — Schnorr commitments and Fiat-Shamir, the building blocks behind these proofs.
-- [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — Pedersen commitments, the hiding commitment scheme a range proof is built over.
-
 ## Testing
 
 ```bash
@@ -87,11 +80,29 @@ both the Pages deploy and the Dependabot auto-merge name that job in `needs:`.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Bulletproofs construction.** Benedikt Bünz, Jonathan Bootle, Dan Boneh, Andrew Poelstra, Pieter Wuille, Greg Maxwell. Bulletproofs: Short Proofs for Confidential Transactions and More. 2018 IEEE Symposium on Security and Privacy, pp. 315-334. [doi:10.1109/SP.2018.00020](https://doi.org/10.1109/SP.2018.00020). The DOI identifies the 2018 conference publication. The Master Catalog work entry points to the earlier 2017 preprint.
+- **Techniques Bulletproofs build on.** Jonathan Bootle, Andrea Cerulli, Pyrros Chaidos, Jens Groth, Christophe Petit. Efficient Zero-Knowledge Arguments for Arithmetic Circuits in the Discrete Log Setting. Advances in Cryptology — EUROCRYPT 2016, LNCS 9666, pp. 327–357, 2016. [doi:10.1007/978-3-662-49896-5_12](https://doi.org/10.1007/978-3-662-49896-5_12). The Bulletproofs abstract names this EUROCRYPT 2016 paper as the source of the techniques Bulletproofs build on; it gives zero-knowledge arguments for arithmetic circuits in the discrete-log setting, the setting of this lab’s ristretto255 proofs, and is the background to the inner-product argument the Inner-product folding panel animates.
+- **Pedersen commitment foundation.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, LNCS 576, pp. 129–140, 1992. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The original Pedersen construction supplies background for the hiding commitments beneath the range proof. Read this for the commitment layer and the Bulletproofs paper for the distinct inner-product range-proof protocol.
+- **Pitfalls of the Fiat-Shamir heuristic.** David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology — ASIACRYPT 2012, pp. 626–643, 2012. [doi:10.1007/978-3-642-34961-4_38](https://doi.org/10.1007/978-3-642-34961-4_38). Studies pitfalls of the Fiat-Shamir heuristic, with Schnorr-style proofs and the Helios voting system as the application; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge.
+- **Weak Fiat-Shamir attacks on Bulletproofs.** Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy, pp. 199–216, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Surveys open-source implementations of modern proof systems, finds 30 that use the weak Fiat-Shamir transformation across 12 proof systems, and gives knowledge-soundness attacks on four of them, Bulletproofs among them; in this lab the prover and the verifier both absorb the commitment V into the transcript before the first challenge, as the Fiat-Shamir Transcript panel shows.
 - **ristretto255 group.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). Defines the group encoding and operations used by the library’s ristretto255 implementation.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-2 specification includes SHA-512, used by the lab’s explicitly labeled deterministic seed mode. A reproducible counter stream is a teaching facility and does not establish unpredictable production blinding randomness.
-- **Pedersen commitment foundation.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, LNCS 576, pp. 129–140, 1992. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The original Pedersen construction supplies background for the hiding commitments beneath the range proof. Read this for the commitment layer and the Bulletproofs paper for the distinct inner-product range-proof protocol.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+- [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
+
+<!-- END GENERATED RELATED DEMOS -->

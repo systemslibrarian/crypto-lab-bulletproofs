@@ -92,6 +92,63 @@
       "editionNote": "CRYPTO 1991 proceedings published in 1992. Crossref omits the publication year; the proceedings year follows the publisher citation. The later online archive date is distinct.",
       "catalogRowAtCheck": 10380,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-662-49896-5_12",
+      "title": "Efficient Zero-Knowledge Arguments for Arithmetic Circuits in the Discrete Log Setting",
+      "authors": [
+        "Jonathan Bootle",
+        "Andrea Cerulli",
+        "Pyrros Chaidos",
+        "Jens Groth",
+        "Christophe Petit"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology – EUROCRYPT 2016",
+      "volume": "LNCS 9666",
+      "pages": "327-357",
+      "catalogId": "EP2016-0263",
+      "editionNote": "OpenAlex has no abstract for this paper; the note rests on its title and on the Bulletproofs abstract (doi:10.1109/SP.2018.00020, read through OpenAlex), which says Bulletproofs build on the techniques of Bootle et al. (EUROCRYPT 2016).",
+      "citation": "Jonathan Bootle, Andrea Cerulli, Pyrros Chaidos, Jens Groth, Christophe Petit. Efficient Zero-Knowledge Arguments for Arithmetic Circuits in the Discrete Log Setting. Advances in Cryptology — EUROCRYPT 2016, LNCS 9666, pp. 327–357, 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49896-5_12",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-642-34961-4_38",
+      "title": "How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios",
+      "authors": [
+        "David Bernhard",
+        "Olivier Pereira",
+        "Bogdan Warinschi"
+      ],
+      "year": 2012,
+      "venue": "Advances in Cryptology – ASIACRYPT 2012",
+      "pages": "626-643",
+      "catalogId": "EP2016-0771",
+      "editionNote": "The Master Catalog row carries 2016, the year of the IACR ePrint version 2016/771; the DOI, the catalog venue and OpenAlex give the ASIACRYPT 2012 publication. OpenAlex has no abstract for this paper, so the note keeps to its title and the catalog row.",
+      "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology — ASIACRYPT 2012, pp. 626–643, 2012.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_38",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "pages": "199-216",
+      "catalogId": "EP2023-0691",
+      "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy, pp. 199–216, 2023.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23."
     }
   ],
   "catalogSelection": {
@@ -129,6 +186,24 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "The original Pedersen construction supplies background for the hiding commitments beneath the range proof. Read this for the commitment layer and the Bulletproofs paper for the distinct inner-product range-proof protocol."
+      },
+      {
+        "doi": "10.1007/978-3-662-49896-5_12",
+        "catalogId": "EP2016-0263",
+        "identityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23.",
+        "selectionReason": "The Bulletproofs abstract names this EUROCRYPT 2016 paper as the source of the techniques Bulletproofs build on; it gives zero-knowledge arguments for arithmetic circuits in the discrete-log setting, the setting of this lab’s ristretto255 proofs, and is the background to the inner-product argument the Inner-product folding panel animates."
+      },
+      {
+        "doi": "10.1007/978-3-642-34961-4_38",
+        "catalogId": "EP2016-0771",
+        "identityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23.",
+        "selectionReason": "Studies pitfalls of the Fiat-Shamir heuristic, with Schnorr-style proofs and the Helios voting system as the application; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge."
+      },
+      {
+        "doi": "10.1109/sp46215.2023.10179408",
+        "catalogId": "EP2023-0691",
+        "identityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23.",
+        "selectionReason": "Surveys open-source implementations of modern proof systems, finds 30 that use the weak Fiat-Shamir transformation across 12 proof systems, and gives knowledge-soundness attacks on four of them, Bulletproofs among them; in this lab the prover and the verifier both absorb the commitment V into the transcript before the first challenge, as the Fiat-Shamir Transcript panel shows."
       }
     ]
   },
