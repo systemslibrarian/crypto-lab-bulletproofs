@@ -108,7 +108,7 @@
       "volume": "LNCS 9666",
       "pages": "327-357",
       "catalogId": "EP2016-0263",
-      "editionNote": "OpenAlex has no abstract for this paper; the note rests on its title and on the Bulletproofs abstract (doi:10.1109/SP.2018.00020, read through OpenAlex), which says Bulletproofs build on the techniques of Bootle et al. (EUROCRYPT 2016).",
+      "editionNote": "OpenAlex has no abstract for this paper; the note rests on its title and on the Bulletproofs abstract (doi:10.1109/SP.2018.00020, read through OpenAlex), which says Bulletproofs build on the techniques of Bootle et al. (EUROCRYPT 2016). The abstract of Hoffmann, Klooß and Rupp, Efficient Zero-Knowledge Arguments in the Discrete Log Setting, Revisited (CCS 2019, doi:10.1145/3319535.3354251, read through OpenAlex), describes Bootle et al. (EUROCRYPT '16) as giving logarithmic-communication arguments, the folding the Inner-product folding panel animates.",
       "citation": "Jonathan Bootle, Andrea Cerulli, Pyrros Chaidos, Jens Groth, Christophe Petit. Efficient Zero-Knowledge Arguments for Arithmetic Circuits in the Discrete Log Setting. Advances in Cryptology — EUROCRYPT 2016, LNCS 9666, pp. 327–357, 2016.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49896-5_12",
       "checkedUtc": "2026-12-23",
@@ -126,7 +126,7 @@
       "venue": "Advances in Cryptology – ASIACRYPT 2012",
       "pages": "626-643",
       "catalogId": "EP2016-0771",
-      "editionNote": "The Master Catalog row carries 2016, the year of the IACR ePrint version 2016/771; the DOI, the catalog venue and OpenAlex give the ASIACRYPT 2012 publication. OpenAlex has no abstract for this paper, so the note keeps to its title and the catalog row.",
+      "editionNote": "The Master Catalog row carries 2016, the year of the IACR ePrint version 2016/771; the DOI, the catalog venue and OpenAlex give the ASIACRYPT 2012 publication. OpenAlex has no abstract for this paper, so the note keeps to its title.",
       "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology — ASIACRYPT 2012, pp. 626–643, 2012.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_38",
       "checkedUtc": "2026-12-23",
@@ -197,7 +197,7 @@
         "doi": "10.1007/978-3-642-34961-4_38",
         "catalogId": "EP2016-0771",
         "identityStatus": "DOI, title and first author matched against the Master Catalog row and OpenAlex on 2026-12-23.",
-        "selectionReason": "Studies pitfalls of the Fiat-Shamir heuristic, with Schnorr-style proofs and the Helios voting system as the application; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge."
+        "selectionReason": "Studies pitfalls of the Fiat-Shamir heuristic and applies them to the Helios voting system; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge."
       },
       {
         "doi": "10.1109/sp46215.2023.10179408",

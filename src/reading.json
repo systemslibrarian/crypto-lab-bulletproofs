@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-642-34961-4_38",
     "catalogId": "EP2016-0771",
     "checkedUtc": "2026-12-23",
-    "note": "Studies pitfalls of the Fiat-Shamir heuristic, with Schnorr-style proofs and the Helios voting system as the application; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge."
+    "note": "Studies pitfalls of the Fiat-Shamir heuristic and applies them to the Helios voting system; read it as background to the weak Fiat-Shamir attacks on Bulletproofs in the next entry and to the Fiat-Shamir Transcript panel, which shows each message absorbed before each challenge."
   },
   {
     "label": "Weak Fiat-Shamir attacks on Bulletproofs",
